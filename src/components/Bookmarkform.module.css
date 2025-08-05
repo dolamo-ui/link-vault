@@ -1,0 +1,179 @@
+.bookmarkFormSection {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  background-color: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bookmarkFormSection h2 {
+  margin-bottom: 25px;
+  font-family: Verdana, sans-serif;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+
+
+
+
+
+
+
+
+
+.folderGroup {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.folderSelect {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.folderSelect:focus {
+  border-color: #007bff;
+}
+
+
+
+
+
+
+
+
+form {
+  max-width: 400px;
+  margin-left: -110px;
+  margin-top: 10px;
+}
+
+.formGroup {
+  margin-bottom: 15px;
+  width: 200%;
+  margin-left: 120px;
+  text-align: left;
+} 
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Colored labels */
+.titleLabel {
+  color: #0097a7;
+}
+
+.linkLabel {
+  color: #17dd3b;
+}
+
+.descriptesLabel {
+  color: #ec407a;
+}
+
+.tagLabel {
+  color: #fbc02d;
+}
+
+/* Input styles */
+input[type="text"],
+input[type="url"] {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #333;
+  font-size: 14px;
+  background-color: white;
+  transition: border 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Custom background colors for inputs */
+#title {
+  background-color: #0097a7;
+  color: #fff;
+}
+
+#link {
+  background-color: #17dd3b;
+  color: #fff;
+}
+
+#description {
+  background-color: #ec407a;
+  color: #fff;
+}
+
+#tag {
+  background-color: #fbc02d;
+  color: #333;
+}
+
+button[type="submit"] {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 18px;       /* Adjusted padding for a reasonable button size */
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 5px auto;        /* top/bottom 20px, left/right auto for horizontal centering */
+  display: block;
+  width: fit-content;       /* shrink to content width */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Saved Bookmarks Section */
+#bookmark-display {
+  margin-top: 40px;
+  text-align: left;
+}
+
+#bookmark-display h2 {
+  font-size: 1.5rem;
+  color: #222;
+  margin-bottom: 10px;
+}

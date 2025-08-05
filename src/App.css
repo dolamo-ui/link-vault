@@ -1,0 +1,10 @@
+/* File: src/App.css */
+
+.dashed-border {
+  border: 2px dashed #888;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 12px;
+  max-width: 1000px;
+  background-color: #fdfdfd;
+}
