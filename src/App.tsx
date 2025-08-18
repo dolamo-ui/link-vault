@@ -1,22 +1,31 @@
 // File: src/App.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
 import BookmarkForm from './components/Bookmarkform';
 import Footer from './components/Footer';
-import './App.css'; // global styles if needed
+import './App.css';
 
 const App: React.FC = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+
   return (
-    <>
-      <Navigation />
+    <div className="App">
+      {/* Top Navigation with search input */}
+      <Navigation searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+
       <main>
+       
         <HeroSection />
-        <BookmarkForm />
+
+     
+        <BookmarkForm searchQuery={searchQuery} />
       </main>
+
+      {/* Site Footer */}
       <Footer />
-    </>
+    </div>
   );
 };
 
-export default App; 
+export default App;
