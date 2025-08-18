@@ -12,13 +12,17 @@ type Bookmark = {
   timestamp: string;
 };
 
+type BookmarkFormProps = {
+  searchQuery: string;
+};
+
 const folders = [
   { value: "bookmark1", label: "Bookmark (1)" },
   { value: "bookmark2", label: "Bookmark (2)" },
   { value: "bookmark3", label: "Bookmark (3)" },
 ];
 
-const BookmarkForm: React.FC = () => {
+const BookmarkForm: React.FC<BookmarkFormProps> = ({ searchQuery }) => {
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [formData, setFormData] = useState({
     folder: folders[0].value,
@@ -31,6 +35,7 @@ const BookmarkForm: React.FC = () => {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const titleRef = useRef<HTMLInputElement>(null);
+  const bookmarkDisplayRef = useRef<HTMLDivElement>(null); // ⭐️ Ref to display section
 
   useEffect(() => {
     const saved = localStorage.getItem("bookmarks");
@@ -41,12 +46,26 @@ const BookmarkForm: React.FC = () => {
     localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
   }, [bookmarks]);
 
+ 
+  useEffect(() => {
+  const timeout = setTimeout(() => {
+    if (searchQuery.trim() && bookmarkDisplayRef.current) {
+      bookmarkDisplayRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 700); // Delay 300ms after typing
+
+  return () => clearTimeout(timeout); // Cleanup on unmount or before re-run
+}, [searchQuery]);
+
+
   function getCurrentTimestamp() {
     return new Date().toLocaleString();
   }
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData(prev => ({
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
     }));
@@ -63,8 +82,8 @@ const BookmarkForm: React.FC = () => {
     }
 
     if (isEditing && editingId) {
-      setBookmarks(prev =>
-        prev.map(b =>
+      setBookmarks((prev) =>
+        prev.map((b) =>
           b.id === editingId
             ? { ...b, folder, title, link, description, tag, timestamp: getCurrentTimestamp() }
             : b
@@ -82,7 +101,7 @@ const BookmarkForm: React.FC = () => {
         tag,
         timestamp: getCurrentTimestamp(),
       };
-      setBookmarks(prev => [...prev, newBookmark]);
+      setBookmarks((prev) => [...prev, newBookmark]);
     }
 
     setFormData({
@@ -96,7 +115,7 @@ const BookmarkForm: React.FC = () => {
 
   const handleDelete = (id: string) => {
     if (window.confirm("Are you sure you want to delete this bookmark?")) {
-      setBookmarks(prev => prev.filter(b => b.id !== id));
+      setBookmarks((prev) => prev.filter((b) => b.id !== id));
       if (id === editingId) {
         setIsEditing(false);
         setEditingId(null);
@@ -126,9 +145,18 @@ const BookmarkForm: React.FC = () => {
     }, 0);
   };
 
-  const groupedBookmarks = folders.map(folder => ({
+  const filteredBookmarks = bookmarks.filter((b) => {
+    const query = searchQuery.toLowerCase();
+    return (
+      b.title.toLowerCase().includes(query) ||
+      b.description.toLowerCase().includes(query) ||
+      b.tag.toLowerCase().includes(query)
+    );
+  });
+
+  const groupedBookmarks = folders.map((folder) => ({
     ...folder,
-    items: bookmarks.filter(b => b.folder === folder.value),
+    items: filteredBookmarks.filter((b) => b.folder === folder.value),
   }));
 
   return (
@@ -144,7 +172,7 @@ const BookmarkForm: React.FC = () => {
           onChange={handleInputChange}
           className={styles.folderSelect}
         >
-          {folders.map(f => (
+          {folders.map((f) => (
             <option key={f.value} value={f.value}>
               {f.label}
             </option>
@@ -213,17 +241,22 @@ const BookmarkForm: React.FC = () => {
         <button type="submit">{isEditing ? "Save Changes" : "+ Save Bookmark"}</button>
       </form>
 
-      <div id="bookmark-display" style={{ marginTop: "30px", textAlign: "left" }}>
+      {/* 📚 Display Bookmarks */}
+      <div
+        id="bookmark-display"
+        style={{ marginTop: "30px", textAlign: "left" }}
+        ref={bookmarkDisplayRef} // ⭐️ Add ref here
+      >
         <h2 style={{ fontSize: "24px", marginBottom: "20px", color: "#333" }}>Saved Bookmarks</h2>
 
-        {groupedBookmarks.map(folderGroup => (
+        {groupedBookmarks.map((folderGroup) => (
           <div key={folderGroup.value} id={`folder-${folderGroup.value}`} style={{ marginBottom: "30px" }}>
             <h3>{folderGroup.label}</h3>
             {folderGroup.items.length === 0 ? (
               <p>No bookmarks in this folder.</p>
             ) : (
               <ul>
-                {folderGroup.items.map(bookmark => (
+                {folderGroup.items.map((bookmark) => (
                   <li
                     key={bookmark.id}
                     className="bookmark-item"
@@ -259,18 +292,10 @@ const BookmarkForm: React.FC = () => {
                       className="bookmark-buttons"
                       style={{ position: "absolute", right: "10px", top: "10px" }}
                     >
-                      <button
-                        type="button"
-                        className="edit-btn"
-                        onClick={() => handleEdit(bookmark)}
-                      >
+                      <button type="button" onClick={() => handleEdit(bookmark)}>
                         Edit
                       </button>
-                      <button
-                        type="button"
-                        className="delete-btn"
-                        onClick={() => handleDelete(bookmark.id)}
-                      >
+                      <button type="button" onClick={() => handleDelete(bookmark.id)}>
                         Delete
                       </button>
                     </div>
