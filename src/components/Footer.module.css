@@ -11,17 +11,15 @@
   align-items: flex-start;
   flex-wrap: wrap;
   max-width: 1000px;
-  margin: 1px 200px ;
+  margin: 0 auto;
   padding: 20px;
-  gap: 100px;
+  gap: 40px; /* more reasonable default gap */
 }
-
-
 
 .footerBranding {
   flex: 1;
   min-width: 200px;
-  max-width: 700px;
+  max-width: 400px;
   text-align: left;
   color: #333;
 }
@@ -37,17 +35,15 @@
   color: #333;
 }
 
-
 .footerColumn {
   flex: 1;
-  min-width: 100px;
-  max-width: 900px;
+  min-width: 150px;
+  max-width: 300px;
   text-align: left;
 }
 
 .footerColumn h3 {
   margin-bottom: 9px;
-  text-align: left;
   font-size: 18px;
 }
 
@@ -56,29 +52,17 @@
 .footerColumn a {
   font-size: 14px;
   color: #333;
-  line-height: 1.20;
+  line-height: 1.4;
   text-decoration: none;
 }
-
-
-
-
-
-
 
 .footerColumn ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  text-align: left;      /* Ensures left-aligned text */
-  padding-left: 40px;    /* Optional: adds a bit of spacing from the left */
+  padding-left: 0;
+  text-align: left;
 }
-
-
-
-
-
-
 
 .footerBottom {
   border-top: 1px solid #ccc;
@@ -86,9 +70,81 @@
   font-size: 14px;
   margin-top: 20px;
   color: #555;
+  text-align: center;
 }
 
+/* Optional highlight utility */
 .highlight {
   outline: 2px solid #ffa500;
   box-shadow: 0 0 6px orange;
+}
+
+/* MEDIA QUERIES */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .footerContainer {
+    gap: 30px;
+    padding: 15px;
+  }
+
+  .footerBranding,
+  .footerColumn {
+    max-width: 100%;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .footerContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .footerBranding,
+  .footerColumn {
+    width: 100%;
+    text-align: left;
+  }
+
+  .footerColumn ul {
+    padding-left: 20px;
+  }
+
+  .footerBranding h3,
+  .footerColumn h3 {
+    font-size: 16px;
+  }
+
+  .footerColumn p,
+  .footerColumn li,
+  .footerColumn a,
+  .footerBranding p {
+    font-size: 13px;
+  }
+
+  .footerBottom {
+    font-size: 13px;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 360px) {
+  .footerContainer {
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .footerColumn ul {
+    padding-left: 15px;
+  }
+
+  .footerColumn p,
+  .footerColumn li,
+  .footerColumn a,
+  .footerBranding p {
+    font-size: 12px;
+  }
 }
