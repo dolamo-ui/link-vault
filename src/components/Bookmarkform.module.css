@@ -15,20 +15,14 @@
   color: #333;
 }
 
-
-
-
-
-
-
-
-
-
+/* Folder Selection */
 .folderGroup {
   margin-top: 1rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .folderSelect {
@@ -44,25 +38,20 @@
   border-color: #007bff;
 }
 
-
-
-
-
-
-
-
+/* Form Styling */
 form {
-  max-width: 400px;
-  margin-left: -110px;
-  margin-top: 10px;
+  max-width: 100%;
+  margin: 20px auto 0;
+  padding: 0 10px;
 }
 
 .formGroup {
   margin-bottom: 15px;
-  width: 200%;
-  margin-left: 120px;
+  width: 100%;
   text-align: left;
-} 
+}
+
+/* Labels */
 label {
   font-weight: bold;
   display: block;
@@ -73,15 +62,12 @@ label {
 .titleLabel {
   color: #0097a7;
 }
-
 .linkLabel {
   color: #17dd3b;
 }
-
 .descriptesLabel {
   color: #ec407a;
 }
-
 .tagLabel {
   color: #fbc02d;
 }
@@ -106,74 +92,122 @@ input[type="url"]:focus {
   outline: none;
 }
 
-/* Custom background colors for inputs */
+/* Input background colors */
 #title {
   background-color: #0097a7;
   color: #fff;
 }
-
 #link {
   background-color: #17dd3b;
   color: #fff;
 }
-
 #description {
   background-color: #ec407a;
   color: #fff;
 }
-
 #tag {
   background-color: #fbc02d;
   color: #333;
 }
 
+/* Submit Button */
 button[type="submit"] {
   background-color: #007bff;
   color: white;
   border: none;
-  padding: 12px 18px;       /* Adjusted padding for a reasonable button size */
+  padding: 12px 18px;
   font-size: 16px;
   cursor: pointer;
   border-radius: 10px;
-  margin: 5px auto;        /* top/bottom 20px, left/right auto for horizontal centering */
+  margin: 10px auto;
   display: block;
-  width: fit-content;       /* shrink to content width */
+  width: fit-content;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Saved Bookmarks Section */
+/* Bookmarks Display */
 #bookmark-display {
   margin-top: 40px;
   text-align: left;
+  padding: 0 10px;
 }
 
 #bookmark-display h2 {
   font-size: 1.5rem;
   color: #222;
   margin-bottom: 10px;
+}
+
+/* -------------------------
+   MEDIA QUERIES
+--------------------------*/
+
+/* Tablets */
+@media (max-width: 768px) {
+  .bookmarkFormSection {
+    padding: 30px 15px;
+  }
+
+  .folderGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bookmarkFormSection h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+  .bookmarkFormSection {
+    padding: 20px 10px;
+  }
+
+  form {
+    padding: 0;
+  }
+
+  .bookmarkFormSection h2 {
+    font-size: 1.4rem;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  input[type="text"],
+  input[type="url"] {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  button[type="submit"] {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  #bookmark-display h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Very Small Devices (360px and below) */
+@media (max-width: 360px) {
+  .bookmarkFormSection {
+    padding: 15px 8px;
+  }
+
+  .bookmarkFormSection h2 {
+    font-size: 1.2rem;
+  }
+
+  input[type="text"],
+  input[type="url"] {
+    font-size: 12px;
+  }
+
+  button[type="submit"] {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
 }
