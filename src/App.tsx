@@ -1,4 +1,5 @@
 // File: src/App.tsx
+
 import React, { useState } from 'react';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
@@ -15,10 +16,7 @@ const App: React.FC = () => {
       <Navigation searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
       <main>
-       
         <HeroSection />
-
-     
         <BookmarkForm searchQuery={searchQuery} />
       </main>
 
