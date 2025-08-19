@@ -2,7 +2,12 @@ import React from 'react';
 import styles from './Navigation.module.css';
 import logo from '../assets/logo.png';
 
-const Navigation: React.FC = () => {
+interface NavigationProps {
+  searchQuery: string;
+  setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
+}
+
+const Navigation: React.FC<NavigationProps> = ({ searchQuery, setSearchQuery }) => {
   return (
     <header className={styles.navbar}>
       <div className={styles.navLeft}>
@@ -18,6 +23,15 @@ const Navigation: React.FC = () => {
           <a href="#">About</a>
           <a href="#">Contact</a>
         </nav>
+
+        {/* Optional: Search input */}
+        <input
+          type="text"
+          placeholder="Search bookmarks..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className={styles.searchInput} // Add style in CSS if needed
+        />
       </div>
     </header>
   );
